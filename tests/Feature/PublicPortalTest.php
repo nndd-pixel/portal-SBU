@@ -4,16 +4,24 @@ namespace Tests\Feature;
 
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PublicPortalTest extends TestCase
 {
+    use RefreshDatabase;
+
     protected function setUp(): void
     {
         parent::setUp();
 
+        config()->set('portal.admin.email', 'admin@portal.test');
+        config()->set('portal.admin.password', 'rahasia-admin');
+
         Carbon::setTestNow('2026-12-26 10:00:00');
         CarbonImmutable::setTestNow('2026-12-26 10:00:00');
+
+        $this->seed();
     }
 
     protected function tearDown(): void
@@ -134,7 +142,7 @@ class PublicPortalTest extends TestCase
         $this->get('/berita/simposium-seni-rupa-nusantara-40-kurator-asia-tenggara')
             ->assertOk()
             ->assertSee('Simposium Seni Rupa Nusantara Hadirkan 40 Kurator Asia Tenggara')
-            ->assertSee('Oleh Tim Humas INSBUD')
+            ->assertSee('Oleh Administrator INSBUD')
             ->assertSee('Kurasi bukan sekadar menata karya di dinding galeri')
             ->assertSee('Berita Terkait');
 
@@ -142,6 +150,10 @@ class PublicPortalTest extends TestCase
             ->assertOk()
             ->assertSee('Berlaku s.d. 28 Februari 2027')
             ->assertSee('Pengumuman Lainnya');
+
+        $this->get('/berita/SIMPOSIUM-SENI-RUPA-NUSANTARA-40-KURATOR-ASIA-TENGGARA')
+            ->assertOk()
+            ->assertSee('Simposium Seni Rupa Nusantara Hadirkan 40 Kurator Asia Tenggara');
 
         $this->get('/berita/slug-yang-tidak-ada')->assertNotFound();
     }
@@ -190,6 +202,10 @@ class PublicPortalTest extends TestCase
             ->assertSee('Biennale Seni Rupa Nusantara 2026')
             ->assertSee('Karya Lain');
 
+        $this->get('/galeri/Senja-Di-Lembah-Baliem')
+            ->assertOk()
+            ->assertSee('Senja di Lembah Baliem');
+
         $this->get('/galeri/slug-karya-asing')->assertNotFound();
     }
 
@@ -218,6 +234,10 @@ class PublicPortalTest extends TestCase
             ->assertOk()
             ->assertSee('Tanah & Api: Pameran Keramik')
             ->assertSee('Selesai');
+
+        $this->get('/pameran/Biennale-Seni-Rupa-Nusantara-2026')
+            ->assertOk()
+            ->assertSee('Biennale Seni Rupa Nusantara 2026');
 
         $this->get('/pameran/slug-pameran-asing')->assertNotFound();
     }

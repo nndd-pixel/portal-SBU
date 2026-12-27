@@ -1,4 +1,4 @@
-<x-layout
+﻿<x-layout
     title="Beranda"
     description="Portal resmi Institut Seni dan Budaya Nusantara (INSBUD): etalase karya mahasiswa dan dosen, agenda pameran, berita, pengumuman, program studi, dan fasilitas kampus."
 >
@@ -116,7 +116,7 @@
                 <div class="relative mx-auto max-w-[300px] sm:max-w-[380px] lg:mx-0">
                     <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-sm border-2 border-accent" aria-hidden="true"></div>
                     <img
-                        src="{{ asset('images/'.$greeting['image']) }}"
+                        src="{{ $greeting['image_url'] ?? asset('images/'.$greeting['image']) }}"
                         alt="{{ $greeting['image_alt'] }}"
                         class="relative z-10 aspect-[4/5] w-full rounded-sm object-cover shadow-card-hover"
                         loading="lazy"
@@ -290,7 +290,7 @@
                             class="group relative block aspect-[4/3] overflow-hidden rounded-card bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-sand"
                         >
                             <img
-                                src="{{ asset('images/'.$facility['image']) }}"
+                                src="{{ $facility['image_url'] ?? asset('images/'.$facility['image']) }}"
                                 alt="{{ $facility['name'] }}"
                                 class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                 loading="lazy"
@@ -335,7 +335,7 @@
 
                             <div class="flex items-center gap-4 border-t border-border pt-4">
                                 <img
-                                    src="{{ asset('images/'.$testimonial['image']) }}"
+                                    src="{{ $testimonial['image_url'] ?? asset('images/'.$testimonial['image']) }}"
                                     alt="Foto {{ $testimonial['name'] }}"
                                     class="h-16 w-16 shrink-0 rounded-full object-cover"
                                     loading="lazy"

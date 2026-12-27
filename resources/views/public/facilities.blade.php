@@ -1,4 +1,4 @@
-<x-layout
+﻿<x-layout
     title="Fasilitas Kampus"
     description="Fasilitas Institut Seni dan Budaya Nusantara (INSBUD): Galeri Utama, Studio Seni Rupa, Teater Arena, dan Laboratorium Musik untuk belajar, berkarya, dan berpertunjukan."
 >
@@ -28,7 +28,7 @@
                             <div class="lg:col-span-7 {{ $loop->even ? 'lg:order-2' : '' }}">
                                 <div class="group overflow-hidden rounded-card border border-border bg-sand shadow-card">
                                     <img
-                                        src="{{ asset('images/'.$facility['image']) }}"
+                                        src="{{ $facility['image_url'] ?? asset('images/'.$facility['image']) }}"
                                         alt="{{ $facility['name'] }}"
                                         class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                                         loading="lazy"

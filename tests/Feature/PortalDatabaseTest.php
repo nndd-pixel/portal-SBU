@@ -164,4 +164,16 @@ class PortalDatabaseTest extends TestCase
 
         $this->seed(AdminSeeder::class);
     }
+
+    public function test_seeders_normalize_admin_email_for_post_author_lookup(): void
+    {
+        config()->set('portal.admin.email', 'Admin@Portal.Test');
+        config()->set('portal.admin.password', 'rahasia-admin');
+
+        $this->seed();
+
+        $admin = User::query()->where('email', 'admin@portal.test')->firstOrFail();
+
+        $this->assertSame(10, $admin->posts()->count());
+    }
 }

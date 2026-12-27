@@ -17,4 +17,16 @@ return [
         'password' => env('ADMIN_PASSWORD'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Media Disk
+    |--------------------------------------------------------------------------
+    |
+    | Disk used to store uploaded artwork and exhibition files. Use "public"
+    | for local development or "s3" when deploying with Supabase Storage.
+    |
+    */
+
+    'media_disk' => env('MEDIA_DISK', 'public'),
+
 ];

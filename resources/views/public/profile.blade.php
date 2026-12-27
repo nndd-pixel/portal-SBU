@@ -1,4 +1,4 @@
-<x-layout
+﻿<x-layout
     title="Profil Institusi"
     description="Profil Institut Seni dan Budaya Nusantara (INSBUD): identitas institut, visi dan misi, sambutan rektor, program studi, fasilitas, dan ekosistem seni kampus."
 >
@@ -106,7 +106,7 @@
                 <div class="relative mx-auto max-w-[300px] sm:max-w-[380px] lg:mx-0">
                     <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-sm border-2 border-accent" aria-hidden="true"></div>
                     <img
-                        src="{{ asset('images/'.$greeting['image']) }}"
+                        src="{{ $greeting['image_url'] ?? asset('images/'.$greeting['image']) }}"
                         alt="{{ $greeting['image_alt'] }}"
                         class="relative z-10 aspect-[4/5] w-full rounded-sm object-cover shadow-card-hover"
                         loading="lazy"

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class PostSeeder extends Seeder
 {
@@ -15,7 +16,7 @@ class PostSeeder extends Seeder
     {
         $adminEmail = config('portal.admin.email');
 
-        $author = (is_string($adminEmail) ? User::query()->where('email', trim($adminEmail))->first() : null)
+        $author = (is_string($adminEmail) ? User::query()->where('email', Str::lower(trim($adminEmail)))->first() : null)
             ?? User::query()->where('role', User::ROLE_ADMIN)->first()
             ?? User::factory()->admin()->create();
 
