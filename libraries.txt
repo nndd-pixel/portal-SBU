@@ -1,0 +1,26 @@
+DAFTAR PUSTAKA / LIBRARY YANG DIGUNAKAN
+Project No. 7 - Portal Institut Seni dan Budaya Nusantara (INSBUD)
+Modul khusus: Galeri Karya dan Agenda Pameran
+
+BACKEND (Composer)
+- laravel/framework ^13.0                 : framework utama (PHP 8.3)
+- league/flysystem-aws-s3-v3 ^3.0         : driver S3 untuk Supabase Storage (Praktikum 11)
+
+FRONTEND (npm)
+- tailwindcss ^4 dan @tailwindcss/vite    : styling
+- vite dan laravel-vite-plugin            : build aset
+- alpinejs                                : interaksi (tab, lightbox, menu)
+- @fontsource-variable/inter              : font Inter
+- @fontsource/playfair-display            : font Playfair Display
+
+LAYANAN
+- MySQL 8                                 : database lokal (Laragon)
+- PostgreSQL (Supabase, Session pooler)   : database online
+- Supabase Storage (bucket portal-SBU)    : penyimpanan gambar
+- Vercel (container FrankenPHP)           : deployment
+
+ALAT BANTU PENGEMBANGAN
+- Google Stitch                           : desain antarmuka
+- Antigravity IDE                         : MCP Stitch
+- OpenCode                                : agent coding
+- Laragon, VS Code, Git, GitHub
