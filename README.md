@@ -1,59 +1,99 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal INSBUD - Galeri Karya dan Agenda Pameran
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal web **Institut Seni dan Budaya Nusantara (INSBUD)**, institusi fiktif untuk keperluan UAS Praktik Web (Ujian Berbasis Proyek), **Project No. 7**, dengan modul khusus **Galeri Karya** dan **Agenda Pameran**.
 
-## About Laravel
+| | |
+|---|---|
+| Website (online) | https://portal-senibudaya-07.vercel.app/ |
+| Kode sumber      | https://github.com/nndd-pixel/portal-SBU |
+| Video demo       | https://youtu.be/Hyao4Ct80XM    |
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Identitas
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Nama: Nanda Novianty Fitria
+- NIM: C050425016
+- Kelas: SIKC 3B
+- Program Studi: D4 Sistem Informasi Kota Cerdas
+- Jurusan: Teknik Elektro, Politeknik Negeri Banjarmasin (POLIBAN)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur
 
-## Learning Laravel
+**Halaman publik**
+- Beranda, profil, program, berita, dan pengumuman
+- Galeri Karya: filter kategori, pencarian, dan lightbox
+- Agenda Pameran: tab Berlangsung, Akan Datang, dan Selesai berdasarkan tanggal hari ini, beserta daftar karya tiap pameran
+- Tampilan responsif (diuji sampai lebar 360 px)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Panel admin**
+- Login dengan pembatasan 5 kali gagal
+- CRUD berita, pengumuman, karya, pameran, dan pengguna
+- Upload gambar ke Supabase Storage
+- Validasi input dengan Form Request
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Hak akses**
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Peran | Akses |
+|---|---|
+| Admin | Semua modul |
+| Editor | Hanya berita dan pengumuman. Modul lain mengembalikan **403 Forbidden** |
 
-## Agentic Development
+## Teknologi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Laravel 13 (PHP 8.3), Blade
+- Tailwind CSS 4 dan Alpine.js (via Vite)
+- MySQL 8 (lokal), PostgreSQL Supabase (online)
+- Supabase Storage (S3 driver)
+- Deployment: Vercel (container FrankenPHP)
+
+Daftar lengkap pustaka ada di [`libraries.txt`](libraries.txt).
+
+## Struktur data modul khusus
+
+- `artworks`: data karya
+- `exhibitions`: data pameran
+- `artwork_exhibition`: tabel pivot (satu karya bisa tampil di banyak pameran)
+
+## Menjalankan secara lokal
+
+Prasyarat: PHP 8.3, Composer, Node.js, MySQL (misalnya lewat Laragon).
 
 ```bash
-composer require laravel/boost --dev
+git clone https://github.com/nndd-pixel/portal-SBU.git
+cd portal-SBU
 
-php artisan boost:install
+composer install
+npm install
+
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Atur koneksi database di `.env` (`DB_*`), lalu:
 
-## Contributing
+```bash
+php artisan migrate --seed
+php artisan storage:link
+npm run build
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Untuk mode pengembangan: `composer run dev`.
 
-## Code of Conduct
+Untuk menyimpan gambar di Supabase Storage, isi variabel `FILESYSTEM_DISK=s3` dan `AWS_*` di `.env` sesuai bucket kamu. **Jangan pernah commit file `.env`.**
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Menjalankan test
 
-## Security Vulnerabilities
+```bash
+php artisan test
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Akun uji
 
-## License
+Akun admin dan editor untuk penilaian dikirim terpisah melalui Edlink, tidak dicantumkan di repositori ini.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-"# portal-SBU" 
+## Dokumen proyek
+
+- `docs/PRD.md`: kebutuhan produk
+- `docs/prompt-desain.md`: prompt desain Google Stitch
+- `AGENTS.md`: aturan proyek untuk AI agent
+- `design/DESIGN.md`: panduan desain (warna, tipografi)
