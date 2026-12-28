@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Karya — Institut Seni dan Budaya Nusantara (INSBUD)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-text font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 h-[72px] bg-bg border-b border-border">
+    <div class="max-w-[1200px] mx-auto px-6 h-full flex items-center justify-between gap-6">
+      <a href="./beranda.html" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+        <div class="w-10 h-10 rounded-sm bg-ink text-on-ink flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink tracking-tight">INSBUD</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Nusantara</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-5">
+        <a href="./beranda.html" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Beranda</a>
+        <a href="./beranda.html#profil" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Profil</a>
+        <a href="./beranda.html#program-studi" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Program Studi</a>
+        <a href="./beranda.html#fasilitas" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Fasilitas</a>
+        <a href="GaleriKarya.html" data-design-text-token="label-lg" class="font-label text-label-lg text-accent border-b-2 border-accent py-1 whitespace-nowrap">Galeri</a>
+        <a href="./agenda-pameran.html" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Pameran</a>
+        <a href="./daftar-berita.html" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Berita</a>
+        <a href="./beranda.html#pengumuman" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Pengumuman</a>
+      </nav>
+
+      <form role="search" class="relative w-52 shrink-0">
+        <label for="portal-search" class="sr-only">Cari di portal INSBUD</label>
+        <input
+          id="portal-search"
+          type="search"
+          placeholder="Cari karya, agenda..."
+          class="w-full h-10 pl-9 pr-3 rounded-sm bg-surface border border-border text-body-sm text-ink placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent"
+        />
+        <svg class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </svg>
+      </form>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Header Halaman -->
+    <section class="bg-sand border-b border-border py-12">
+      <div class="max-w-[1200px] mx-auto px-6 flex flex-col gap-4">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Galeri Karya</h1>
+          <div class="w-12 h-1 bg-accent mt-3"></div>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text max-w-prose">
+          Etalase kuratorial karya mahasiswa dan dosen Institut Seni dan Budaya Nusantara lintas medium, dari seni rupa murni hingga sinema.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kontrol Filter, Pencarian, dan Urutan -->
+    <section class="bg-bg pt-8 pb-6">
+      <div class="max-w-[1200px] mx-auto px-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-4">
+          <!-- Pencarian Galeri -->
+          <div class="relative w-80">
+            <label for="gallery-search" class="sr-only">Cari judul karya atau nama seniman</label>
+            <input
+              id="gallery-search"
+              type="search"
+              placeholder="Cari judul karya atau seniman..."
+              class="w-full h-11 pl-10 pr-4 rounded-sm bg-surface border border-border text-body-sm text-ink placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent"
+            />
+            <svg class="w-5 h-5 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+          </div>
+
+          <!-- Menu Urutan -->
+          <div class="flex items-center gap-3">
+            <label for="gallery-sort" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Urutkan:</label>
+            <select id="gallery-sort" class="h-11 px-3 rounded-sm bg-surface border border-border text-body-sm text-ink focus:border-accent focus:ring-1 focus:ring-accent">
+              <option value="terbaru">Terbaru (2026)</option>
+              <option value="terlama">Tahun Terlama</option>
+              <option value="judul">Judul (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Chip Filter Kategori -->
+        <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter kategori karya">
+          <button type="button" data-filter="Semua" aria-pressed="true" class="filter-chip h-9 px-4 rounded-full bg-ink text-on-ink font-label text-label-sm transition-colors duration-state-change">Semua</button>
+          <button type="button" data-filter="Lukisan" aria-pressed="false" class="filter-chip h-9 px-4 rounded-full bg-surface text-ink border border-border hover:bg-sand font-label text-label-sm transition-colors duration-state-change">Lukisan</button>
+          <button type="button" data-filter="Patung" aria-pressed="false" class="filter-chip h-9 px-4 rounded-full bg-surface text-ink border border-border hover:bg-sand font-label text-label-sm transition-colors duration-state-change">Patung</button>
+          <button type="button" data-filter="Fotografi" aria-pressed="false" class="filter-chip h-9 px-4 rounded-full bg-surface text-ink border border-border hover:bg-sand font-label text-label-sm transition-colors duration-state-change">Fotografi</button>
+          <button type="button" data-filter="Desain" aria-pressed="false" class="filter-chip h-9 px-4 rounded-full bg-surface text-ink border border-border hover:bg-sand font-label text-label-sm transition-colors duration-state-change">Desain</button>
+          <button type="button" data-filter="Seni Pertunjukan" aria-pressed="false" class="filter-chip h-9 px-4 rounded-full bg-surface text-ink border border-border hover:bg-sand font-label text-label-sm transition-colors duration-state-change">Seni Pertunjukan</button>
+          <button type="button" data-filter="Film" aria-pressed="false" class="filter-chip h-9 px-4 rounded-full bg-surface text-ink border border-border hover:bg-sand font-label text-label-sm transition-colors duration-state-change">Film</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Masonry Karya -->
+    <section class="bg-bg pb-section-lg">
+      <div class="max-w-[1200px] mx-auto px-6">
+        <div id="masonry-grid" class="columns-3 gap-4 space-y-4">
+          <!-- Karya 1 -->
+          <article class="artwork-item break-inside-avoid group relative rounded-sm overflow-hidden bg-sand cursor-pointer" data-category="Lukisan" data-year="2026" data-title="Senja di Lembah Baliem" data-artist="Raden Bagus Pratomo" data-medium="Cat minyak di atas kanvas" data-img="./images/karya_1.jpg">
+            <img src="./images/karya_1.jpg" alt="Senja di Lembah Baliem" class="w-full h-auto object-cover" loading="lazy" />
+            <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+            <div class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change flex flex-col justify-end p-5">
+              <div class="flex items-end justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Senja di Lembah Baliem</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/85">Raden Bagus Pratomo · 2026</p>
+                </div>
+                <svg class="w-5 h-5 text-on-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Karya 2 -->
+          <article class="artwork-item break-inside-avoid group relative rounded-sm overflow-hidden bg-sand cursor-pointer" data-category="Patung" data-year="2025" data-title="Penjaga Angin" data-artist="Ni Luh Putu Sari" data-medium="Perunggu dan kayu jati ukir" data-img="./images/karya_2.jpg">
+            <img src="./images/karya_2.jpg" alt="Penjaga Angin" class="w-full h-auto object-cover" loading="lazy" />
+            <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+            <div class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change flex flex-col justify-end p-5">
+              <div class="flex items-end justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Penjaga Angin</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/85">Ni Luh Putu Sari · 2025</p>
+                </div>
+                <svg class="w-5 h-5 text-on-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Karya 3 -->
+          <article class="artwork-item break-inside-avoid group relative rounded-sm overflow-hidden bg-sand cursor-pointer" data-category="Fotografi" data-year="2026" data-title="Jejak Tenun" data-artist="Arya Kusuma" data-medium="Cetak arsip di atas kertas katun" data-img="./images/karya_3.jpg">
+            <img src="./images/karya_3.jpg" alt="Jejak Tenun" class="w-full h-auto object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change flex flex-col justify-end p-5">
+              <div class="flex items-end justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Jejak Tenun</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/85">Arya Kusuma · 2026</p>
+                </div>
+                <svg class="w-5 h-5 text-on-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Karya 4 -->
+          <article class="artwork-item break-inside-avoid group relative rounded-sm overflow-hidden bg-sand cursor-pointer" data-category="Desain" data-year="2026" data-title="Harmoni Parang" data-artist="Sekar Ayu Larasati" data-medium="Batik tulis sutra pewarna alam" data-img="./images/karya_4.jpg">
+            <img src="./images/karya_4.jpg" alt="Harmoni Parang" class="w-full h-auto object-cover" loading="lazy" />
+            <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+            <div class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change flex flex-col justify-end p-5">
+              <div class="flex items-end justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Harmoni Parang</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/85">Sekar Ayu Larasati · 2026</p>
+                </div>
+                <svg class="w-5 h-5 text-on-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Karya 5 -->
+          <article class="artwork-item break-inside-avoid group relative rounded-sm overflow-hidden bg-sand cursor-pointer" data-category="Patung" data-year="2024" data-title="Akar Langit" data-artist="I Made Wirawan" data-medium="Panel relief kayu jati" data-img="./images/karya_5.jpg">
+            <img src="./images/karya_5.jpg" alt="Akar Langit" class="w-full h-auto object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change flex flex-col justify-end p-5">
+              <div class="flex items-end justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Akar Langit</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/85">I Made Wirawan · 2024</p>
+                </div>
+                <svg class="w-5 h-5 text-on-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Karya 6 -->
+          <article class="artwork-item break-inside-avoid group relative rounded-sm overflow-hidden bg-sand cursor-pointer" data-category="Desain" data-year="2026" data-title="Tipografi Aksara Baru" data-artist="Nadia Paramita" data-medium="Cetak saring di atas kertas arsip" data-img="./images/karya_7.jpg">
+            <img src="./images/karya_7.jpg" alt="Tipografi Aksara Baru" class="w-full h-auto object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change flex flex-col justify-end p-5">
+              <div class="flex items-end justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Tipografi Aksara Baru</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/85">Nadia Paramita · 2026</p>
+                </div>
+                <svg class="w-5 h-5 text-on-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Karya 7 -->
+          <article class="artwork-item break-inside-avoid group relative rounded-sm overflow-hidden bg-sand cursor-pointer" data-category="Patung" data-year="2025" data-title="Bejana Tanah" data-artist="Dimas Adi Nugroho" data-medium="Keramik stoneware bakar tinggi" data-img="./images/karya_6.jpg">
+            <img src="./images/karya_6.jpg" alt="Bejana Tanah" class="w-full h-auto object-cover" loading="lazy" />
+            <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+            <div class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change flex flex-col justify-end p-5">
+              <div class="flex items-end justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Bejana Tanah</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/85">Dimas Adi Nugroho · 2025</p>
+                </div>
+                <svg class="w-5 h-5 text-on-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Karya 8 -->
+          <article class="artwork-item break-inside-avoid group relative rounded-sm overflow-hidden bg-sand cursor-pointer" data-category="Seni Pertunjukan" data-year="2026" data-title="Topeng &amp; Sutra Panji" data-artist="Ratna Dewi" data-medium="Dokumentasi kostum &amp; topeng kayu" data-img="./images/karya_8.jpg">
+            <img src="./images/karya_8.jpg" alt="Topeng & Sutra Panji" class="w-full h-auto object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change flex flex-col justify-end p-5">
+              <div class="flex items-end justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Topeng &amp; Sutra Panji</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/85">Ratna Dewi · 2026</p>
+                </div>
+                <svg class="w-5 h-5 text-on-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Karya 9 -->
+          <article class="artwork-item break-inside-avoid group relative rounded-sm overflow-hidden bg-sand cursor-pointer" data-category="Film" data-year="2026" data-title="Fajar di Pesisir Selatan" data-artist="Bagas Prasetyo" data-medium="Film dokumenter 16mm / digital 4K" data-img="./images/karya_9.jpg">
+            <img src="./images/karya_9.jpg" alt="Fajar di Pesisir Selatan" class="w-full h-auto object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change flex flex-col justify-end p-5">
+              <div class="flex items-end justify-between gap-3">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Fajar di Pesisir Selatan</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/85">Bagas Prasetyo · 2026</p>
+                </div>
+                <svg class="w-5 h-5 text-on-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Keadaan Kosong (tersembunyi saat ada hasil) -->
+        <div id="gallery-empty" hidden class="py-16 text-center flex flex-col items-center gap-3">
+          <svg class="w-12 h-12 text-text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Z" />
+          </svg>
+          <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Karya tidak ditemukan</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+        </div>
+
+        <!-- Paginasi -->
+        <nav aria-label="Paginasi galeri" class="mt-12 flex items-center justify-center gap-2">
+          <button type="button" class="h-10 px-4 rounded-sm bg-surface border border-border text-body-sm text-text-muted hover:bg-sand transition-colors duration-state-change">Sebelumnya</button>
+          <button type="button" aria-current="page" class="w-10 h-10 rounded-sm bg-ink text-on-ink font-label text-label-lg">1</button>
+          <button type="button" class="w-10 h-10 rounded-sm bg-surface border border-border text-ink hover:bg-sand font-label text-label-lg transition-colors duration-state-change">2</button>
+          <button type="button" class="w-10 h-10 rounded-sm bg-surface border border-border text-ink hover:bg-sand font-label text-label-lg transition-colors duration-state-change">3</button>
+          <button type="button" class="h-10 px-4 rounded-sm bg-surface border border-border text-body-sm text-ink hover:bg-sand transition-colors duration-state-change">Berikutnya</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 bg-ink/95 flex items-center justify-center p-6">
+    <button type="button" id="lightbox-close" aria-label="Tutup lightbox" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-surface/10 text-on-ink hover:bg-surface/20 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <button type="button" id="lightbox-prev" aria-label="Karya sebelumnya" class="w-11 h-11 rounded-full bg-surface/10 text-on-ink hover:bg-surface/20 flex items-center justify-center shrink-0 mr-4">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+      </svg>
+    </button>
+
+    <div class="max-w-5xl w-full flex flex-col items-center gap-5">
+      <img id="lightbox-img" src="./images/karya_1.jpg" alt="" class="max-h-[75vh] w-auto object-contain rounded-sm" />
+      <div class="w-full flex items-center justify-between gap-6 bg-ink border-t border-on-ink/15 pt-4">
+        <div>
+          <h2 id="lightbox-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-ink">Senja di Lembah Baliem</h2>
+          <p id="lightbox-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/75 mt-1">Raden Bagus Pratomo · 2026 · Cat minyak di atas kanvas</p>
+        </div>
+        <a href="./detail-karya.html" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded bg-accent text-on-accent hover:bg-accent-700 font-label text-label-lg shrink-0 transition-colors duration-state-change">Lihat Detail</a>
+      </div>
+    </div>
+
+    <button type="button" id="lightbox-next" aria-label="Karya berikutnya" class="w-11 h-11 rounded-full bg-surface/10 text-on-ink hover:bg-surface/20 flex items-center justify-center shrink-0 ml-4">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Footer Gelap -->
+  <footer class="bg-ink text-on-ink">
+    <div class="max-w-[1200px] mx-auto px-6 py-16 grid grid-cols-12 gap-gutter-xl">
+      <div class="col-span-4 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-sm bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+            </svg>
+          </div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">INSBUD</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 max-w-xs">
+          Institut Seni dan Budaya Nusantara. Jalan Seni Nusantara No. 88, Sewon, Bantul, DI Yogyakarta 55188.
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70">
+          Telp: (0274) 379-133 · humas@insbud.ac.id
+        </p>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-3">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-ink">Tautan Cepat</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="./beranda.html#profil" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Profil &amp; Visi Misi</a></li>
+          <li><a href="./beranda.html#program-studi" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Program Studi</a></li>
+          <li><a href="./beranda.html#fasilitas" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Fasilitas Kampus</a></li>
+          <li><a href="GaleriKarya.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Galeri Karya</a></li>
+          <li><a href="./agenda-pameran.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Agenda Pameran</a></li>
+          <li><a href="./daftar-berita.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Berita &amp; Pengumuman</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-3">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-ink">Sistem Informasi</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#siakad" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Portal Akademik (SIAKAD)</a></li>
+          <li><a href="#pmb" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Penerimaan Mahasiswa Baru</a></li>
+          <li><a href="#perpus" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Perpustakaan Digital</a></li>
+          <li><a href="#repositori" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Repositori Karya Ilmiah</a></li>
+          <li><a href="#jurnal" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">E-Jurnal Seni Nusantara</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-2 flex flex-col gap-3">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-ink">Ikuti Kami</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#ig" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Instagram</a></li>
+          <li><a href="#yt" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">YouTube</a></li>
+          <li><a href="#x" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">X (Twitter)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-on-ink/15">
+      <div class="max-w-[1200px] mx-auto px-6 py-5 flex items-center justify-between">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink/70">© 2026 Institut Seni dan Budaya Nusantara (INSBUD). Hak cipta dilindungi.</p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink/70">Portal Resmi Kampus Seni &amp; Budaya</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const items = Array.from(document.querySelectorAll('.artwork-item'));
+      const chips = Array.from(document.querySelectorAll('.filter-chip'));
+      const searchInput = document.getElementById('gallery-search');
+      const emptyEl = document.getElementById('gallery-empty');
+      const modal = document.getElementById('lightbox-modal');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbTitle = document.getElementById('lightbox-title');
+      const lbMeta = document.getElementById('lightbox-meta');
+      const lbClose = document.getElementById('lightbox-close');
+      const lbPrev = document.getElementById('lightbox-prev');
+      const lbNext = document.getElementById('lightbox-next');
+
+      let activeCategory = 'Semua';
+      let currentIndex = 0;
+
+      function applyFilter() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+        items.forEach((item) => {
+          const cat = item.dataset.category;
+          const title = (item.dataset.title || '').toLowerCase();
+          const artist = (item.dataset.artist || '').toLowerCase();
+          const matchCat = activeCategory === 'Semua' || cat === activeCategory;
+          const matchQuery = !q || title.includes(q) || artist.includes(q);
+          const show = matchCat && matchQuery;
+          item.hidden = !show;
+          if (show) visibleCount++;
+        });
+        emptyEl.hidden = visibleCount > 0;
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.dataset.filter;
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', String(active));
+            c.classList.toggle('bg-ink', active);
+            c.classList.toggle('text-on-ink', active);
+            c.classList.toggle('bg-surface', !active);
+            c.classList.toggle('text-ink', !active);
+            c.classList.toggle('border', !active);
+            c.classList.toggle('border-border', !active);
+          });
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+
+      function openLightbox(index) {
+        const visible = items.filter((el) => !el.hidden);
+        if (!visible.length) return;
+        currentIndex = (index + visible.length) % visible.length;
+        const item = visible[currentIndex];
+        lbImg.src = item.dataset.img;
+        lbImg.alt = item.dataset.title;
+        lbTitle.textContent = item.dataset.title;
+        lbMeta.textContent = item.dataset.artist + ' · ' + item.dataset.year + ' · ' + item.dataset.medium;
+        modal.hidden = false;
+      }
+
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          const visible = items.filter((el) => !el.hidden);
+          openLightbox(visible.indexOf(item));
+        });
+      });
+
+      lbClose.addEventListener('click', () => { modal.hidden = true; });
+      lbPrev.addEventListener('click', () => openLightbox(currentIndex - 1));
+      lbNext.addEventListener('click', () => openLightbox(currentIndex + 1));
+      document.addEventListener('keydown', (e) => {
+        if (modal.hidden) return;
+        if (e.key === 'Escape') modal.hidden = true;
+        if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+      });
+    })();
+  </script>
+</body>
+</html>

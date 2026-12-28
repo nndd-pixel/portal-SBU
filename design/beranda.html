@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Institut Seni dan Budaya Nusantara (INSBUD)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-text font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 h-[72px] bg-bg border-b border-border">
+    <div class="max-w-[1200px] mx-auto px-6 h-full flex items-center justify-between gap-6">
+      <!-- Logo -->
+      <a href="#beranda" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+        <div class="w-10 h-10 rounded-sm bg-ink text-on-ink flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink tracking-tight">INSBUD</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Nusantara</span>
+        </div>
+      </a>
+
+      <!-- Menu Navigasi Utama -->
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-5">
+        <a href="#beranda" data-design-text-token="label-lg" class="font-label text-label-lg text-accent border-b-2 border-accent py-1 whitespace-nowrap">Beranda</a>
+        <a href="#profil" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change ease-state-change py-1 whitespace-nowrap">Profil</a>
+        <a href="#program-studi" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change ease-state-change py-1 whitespace-nowrap">Program Studi</a>
+        <a href="#fasilitas" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change ease-state-change py-1 whitespace-nowrap">Fasilitas</a>
+        <a href="#galeri" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change ease-state-change py-1 whitespace-nowrap">Galeri</a>
+        <a href="#pameran" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change ease-state-change py-1 whitespace-nowrap">Pameran</a>
+        <a href="#berita" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change ease-state-change py-1 whitespace-nowrap">Berita</a>
+        <a href="#pengumuman" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change ease-state-change py-1 whitespace-nowrap">Pengumuman</a>
+      </nav>
+
+      <!-- Kolom Pencarian -->
+      <form role="search" class="relative w-52 shrink-0">
+        <label for="portal-search" class="sr-only">Cari di portal INSBUD</label>
+        <input
+          id="portal-search"
+          type="search"
+          placeholder="Cari karya, agenda..."
+          class="w-full h-10 pl-9 pr-3 rounded-sm bg-surface border border-border text-body-sm text-ink placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent"
+        />
+        <svg class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </svg>
+      </form>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- 1. Hero Slider Besar -->
+    <section id="beranda" aria-label="Sorotan Utama" class="relative h-[600px] bg-ink overflow-hidden" data-hero-slider>
+      <!-- Slide 1 -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-500 ease-state-change opacity-100 z-10" data-slide-index="0">
+        <img src="./images/hero_slide_1.jpg" alt="Ruang Pameran Galeri Utama Institut Seni dan Budaya Nusantara" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/55 to-transparent"></div>
+        <div class="absolute inset-0 max-w-[1200px] mx-auto px-6 flex flex-col justify-center">
+          <div class="max-w-2xl flex flex-col gap-4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-gold">Pameran Tahunan 2026</span>
+            <h1 data-design-text-token="hero" class="font-hero text-hero text-on-ink text-balance">Merawat Tradisi, Mencipta Masa Depan</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-ink/90 text-pretty max-w-prose">
+              Institut Seni dan Budaya Nusantara menghadirkan ruang dialog kreatif antara warisan budaya adiluhung dan praktik seni kontemporer dunia.
+            </p>
+            <div class="pt-2 flex items-center gap-4">
+              <!-- COMPONENT: button-with-icon -->
+              <a
+                href="#galeri"
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded bg-accent text-on-accent hover:bg-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Jelajahi Galeri</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-500 ease-state-change opacity-0 z-0 pointer-events-none" data-slide-index="1">
+        <img src="./images/hero_slide_2.jpg" alt="Pertunjukan Tari Kontemporer Nusantara di Teater Arena INSBUD" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/55 to-transparent"></div>
+        <div class="absolute inset-0 max-w-[1200px] mx-auto px-6 flex flex-col justify-center">
+          <div class="max-w-2xl flex flex-col gap-4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-gold">Seni Pertunjukan</span>
+            <h2 data-design-text-token="hero" class="font-hero text-hero text-on-ink text-balance">Panggung Gerak &amp; Bunyi Nusantara</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-ink/90 text-pretty max-w-prose">
+              Saksikan kolaborasi koreografer muda dan maestro karawitan dalam rangkaian pentas akhir tahun di Teater Arena.
+            </p>
+            <div class="pt-2 flex items-center gap-4">
+              <a
+                href="#galeri"
+                class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded bg-accent text-on-accent hover:bg-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Jelajahi Galeri</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-500 ease-state-change opacity-0 z-0 pointer-events-none" data-slide-index="2">
+        <img src="./images/hero_slide_3.jpg" alt="Suasana Studio Seni Rupa Murni INSBUD" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/55 to-transparent"></div>
+        <div class="absolute inset-0 max-w-[1200px] mx-auto px-6 flex flex-col justify-center">
+          <div class="max-w-2xl flex flex-col gap-4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-gold">Studio &amp; Laboratorium</span>
+            <h2 data-design-text-token="hero" class="font-hero text-hero text-on-ink text-balance">Ruang Eksplorasi Gagasan Tanpa Batas</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-ink/90 text-pretty max-w-prose">
+              Didukung enam program studi terakreditasi dan fasilitas studio berstandar galeri internasional bagi sivitas akademika.
+            </p>
+            <div class="pt-2 flex items-center gap-4">
+              <a
+                href="#galeri"
+                class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded bg-accent text-on-accent hover:bg-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Jelajahi Galeri</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontrol Panah & Indikator Titik -->
+      <div class="absolute bottom-6 left-0 right-0 z-20">
+        <div class="max-w-[1200px] mx-auto px-6 flex items-center justify-between">
+          <div class="flex items-center gap-2.5" role="tablist" aria-label="Pilih slide utama">
+            <button type="button" data-hero-dot="0" aria-label="Slide 1" aria-selected="true" class="w-8 h-2 rounded-full bg-accent transition-all duration-state-change"></button>
+            <button type="button" data-hero-dot="1" aria-label="Slide 2" aria-selected="false" class="w-2.5 h-2 rounded-full bg-on-ink/50 hover:bg-on-ink transition-all duration-state-change"></button>
+            <button type="button" data-hero-dot="2" aria-label="Slide 3" aria-selected="false" class="w-2.5 h-2 rounded-full bg-on-ink/50 hover:bg-on-ink transition-all duration-state-change"></button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-hero-prev aria-label="Slide sebelumnya" class="w-11 h-11 rounded-full bg-ink/60 border border-on-ink/30 text-on-ink hover:bg-ink flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+              </svg>
+            </button>
+            <button type="button" data-hero-next aria-label="Slide berikutnya" class="w-11 h-11 rounded-full bg-ink/60 border border-on-ink/30 text-on-ink hover:bg-ink flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Sambutan Rektor -->
+    <section id="profil" class="bg-bg py-section-lg">
+      <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-12 gap-gutter-xl items-center">
+        <!-- Foto Kiri 4:5 dengan bingkai aksen bergeser 12 px -->
+        <div class="col-span-5">
+          <div class="relative max-w-[380px]">
+            <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-sm border-2 border-accent" aria-hidden="true"></div>
+            <img
+              src="./images/rektor_portrait.jpg"
+              alt="Prof. Dr. Hendra Wijaya, M.Sn., Rektor Institut Seni dan Budaya Nusantara"
+              class="relative z-10 w-full aspect-[4/5] object-cover rounded-sm shadow-[0_10px_28px_rgba(28,25,23,0.14)]"
+            />
+          </div>
+        </div>
+
+        <!-- Teks Sambutan Kanan -->
+        <div class="col-span-7 flex flex-col gap-5">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Sambutan Rektor</h2>
+            <div class="w-12 h-1 bg-accent mt-3"></div>
+          </div>
+
+          <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink text-pretty">
+            "Seni bukan sekadar cermin zaman, melainkan kompas nurani yang menuntun peradaban menuju kepekaan dan kemanusiaan."
+          </p>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text text-pretty max-w-prose">
+            Selamat datang di portal resmi Institut Seni dan Budaya Nusantara (INSBUD). Sejak berdiri, kami berkomitmen menjaga kekayaan ekspresi budaya Nusantara sekaligus membuka ruang seluas-luasnya bagi inovasi penciptaan lintas medium—mulai dari seni rupa, pertunjukan, musik, hingga sinema dan desain.
+          </p>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text text-pretty max-w-prose">
+            Melalui etalase karya digital dan agenda pameran terbuka ini, kami mengundang masyarakat luas, kurator, dan mitra budaya untuk menyaksikan denyut kreativitas mahasiswa dan dosen kami secara langsung.
+          </p>
+
+          <div class="pt-3 border-t border-border">
+            <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Prof. Dr. Hendra Wijaya, M.Sn.</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Rektor Institut Seni dan Budaya Nusantara</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Karya Pilihan (Grid 6 Karya) -->
+    <section id="galeri" class="bg-sand py-section-lg">
+      <div class="max-w-[1200px] mx-auto px-6">
+        <div class="flex items-end justify-between gap-6 mb-10">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Karya Pilihan</h2>
+            <div class="w-12 h-1 bg-accent mt-3"></div>
+          </div>
+          <!-- COMPONENT: button-secondary -->
+          <a
+            href="#galeri-lengkap"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded bg-surface text-ink border border-ink hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Semua Karya</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg">
+          <!-- Karya 1 -->
+          <a href="#karya-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <div class="relative rounded-sm overflow-hidden bg-surface aspect-[4/3]">
+              <img src="./images/karya_1.jpg" alt="Senja di Lembah Baliem oleh Raden Bagus Pratomo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-state-change" loading="lazy" />
+              <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink group-hover:text-accent transition-colors duration-state-change">Senja di Lembah Baliem</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Raden Bagus Pratomo · Lukisan</p>
+            </div>
+          </a>
+
+          <!-- Karya 2 -->
+          <a href="#karya-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <div class="relative rounded-sm overflow-hidden bg-surface aspect-[4/3]">
+              <img src="./images/karya_2.jpg" alt="Penjaga Angin oleh Ni Luh Putu Sari" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-state-change" loading="lazy" />
+              <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink group-hover:text-accent transition-colors duration-state-change">Penjaga Angin</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Ni Luh Putu Sari · Patung</p>
+            </div>
+          </a>
+
+          <!-- Karya 3 -->
+          <a href="#karya-3" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <div class="relative rounded-sm overflow-hidden bg-surface aspect-[4/3]">
+              <img src="./images/karya_3.jpg" alt="Jejak Tenun oleh Arya Kusuma" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-state-change" loading="lazy" />
+              <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink group-hover:text-accent transition-colors duration-state-change">Jejak Tenun</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Arya Kusuma · Fotografi</p>
+            </div>
+          </a>
+
+          <!-- Karya 4 -->
+          <a href="#karya-4" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <div class="relative rounded-sm overflow-hidden bg-surface aspect-[4/3]">
+              <img src="./images/karya_4.jpg" alt="Harmoni Parang oleh Sekar Ayu Larasati" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-state-change" loading="lazy" />
+              <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink group-hover:text-accent transition-colors duration-state-change">Harmoni Parang</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Sekar Ayu Larasati · Batik &amp; Tekstil</p>
+            </div>
+          </a>
+
+          <!-- Karya 5 -->
+          <a href="#karya-5" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <div class="relative rounded-sm overflow-hidden bg-surface aspect-[4/3]">
+              <img src="./images/karya_5.jpg" alt="Akar Langit oleh I Made Wirawan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-state-change" loading="lazy" />
+              <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink group-hover:text-accent transition-colors duration-state-change">Akar Langit</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">I Made Wirawan · Ukiran Kayu</p>
+            </div>
+          </a>
+
+          <!-- Karya 6 -->
+          <a href="#karya-6" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <div class="relative rounded-sm overflow-hidden bg-surface aspect-[4/3]">
+              <img src="./images/karya_6.jpg" alt="Bejana Tanah oleh Dimas Adi Nugroho" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-state-change" loading="lazy" />
+              <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink group-hover:text-accent transition-colors duration-state-change">Bejana Tanah</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Dimas Adi Nugroho · Seni Keramik</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Pameran Terdekat (3 Kartu Poster) -->
+    <section id="pameran" class="bg-bg py-section-lg">
+      <div class="max-w-[1200px] mx-auto px-6">
+        <div class="flex items-end justify-between gap-6 mb-10">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Pameran Terdekat</h2>
+            <div class="w-12 h-1 bg-accent mt-3"></div>
+          </div>
+          <a href="#agenda-pameran" data-design-text-token="label-lg" class="font-label text-label-lg text-accent hover:text-accent-700 inline-flex items-center gap-1.5">
+            Lihat Semua Pameran
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Pameran 1 -->
+          <article class="group bg-surface rounded border border-border overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col">
+            <div class="relative aspect-[3/4] bg-sand overflow-hidden">
+              <img src="./images/pameran_1.jpg" alt="Poster Biennale Seni Rupa Nusantara 2026" class="w-full h-full object-cover" />
+              <span data-component-id="badge-status-ongoing" data-component-type="badge" data-component-variant="status" role="status" class="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-full bg-status-ongoing-bg text-status-ongoing-text font-label text-label-sm">Berlangsung</span>
+            </div>
+            <div class="p-5 flex flex-col gap-2 flex-1">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">12 Des 2026 – 18 Jan 2027</p>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Biennale Seni Rupa Nusantara 2026</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted inline-flex items-center gap-1.5 mt-auto pt-2">
+                <svg class="w-4 h-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                </svg>
+                Galeri Utama INSBUD
+              </p>
+            </div>
+          </article>
+
+          <!-- Pameran 2 -->
+          <article class="group bg-surface rounded border border-border overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col">
+            <div class="relative aspect-[3/4] bg-sand overflow-hidden">
+              <img src="./images/pameran_2.jpg" alt="Poster Malam Tari Kontemporer: Simfoni & Gerak" class="w-full h-full object-cover" />
+              <span data-component-id="badge-status-upcoming" data-component-type="badge" data-component-variant="warning" role="status" class="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-full bg-status-upcoming-bg text-status-upcoming-text font-label text-label-sm">Akan Datang</span>
+            </div>
+            <div class="p-5 flex flex-col gap-2 flex-1">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">9 Jan – 11 Jan 2027</p>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Simfoni &amp; Gerak: Malam Tari Kontemporer</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted inline-flex items-center gap-1.5 mt-auto pt-2">
+                <svg class="w-4 h-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                </svg>
+                Teater Arena Kampus
+              </p>
+            </div>
+          </article>
+
+          <!-- Pameran 3 -->
+          <article class="group bg-surface rounded border border-border overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col">
+            <div class="relative aspect-[3/4] bg-sand overflow-hidden">
+              <img src="./images/pameran_3.jpg" alt="Poster Retrospektif Batik & Tekstil Muda" class="w-full h-full object-cover" />
+              <span data-component-id="badge-status-upcoming" data-component-type="badge" data-component-variant="warning" role="status" class="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-full bg-status-upcoming-bg text-status-upcoming-text font-label text-label-sm">Akan Datang</span>
+            </div>
+            <div class="p-5 flex flex-col gap-2 flex-1">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">24 Jan – 14 Feb 2027</p>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Retrospektif Batik &amp; Tekstil Muda</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted inline-flex items-center gap-1.5 mt-auto pt-2">
+                <svg class="w-4 h-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                </svg>
+                Pendopo Kriya Nusantara
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Berita Terbaru (3 Kartu) + Daftar Pengumuman (Rasio 2:1) -->
+    <section id="berita" class="bg-sand py-section-lg">
+      <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-12 gap-gutter-xl items-start">
+        <!-- Kolom Kiri: Berita Terbaru (8 kolom) -->
+        <div class="col-span-8">
+          <div class="flex items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Berita Terbaru</h2>
+              <div class="w-12 h-1 bg-accent mt-3"></div>
+            </div>
+            <a href="#semua-berita" data-design-text-token="label-lg" class="font-label text-label-lg text-accent-700 hover:text-ink">Semua Berita</a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Berita 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded border border-border overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col">
+              <div class="aspect-video w-full bg-sand overflow-hidden">
+                <img src="./images/berita_1.jpg" alt="Simposium Seni Rupa Nusantara" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex flex-col flex-1 gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">18 Des 2026</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink line-clamp-2">Simposium Seni Rupa Hadirkan 40 Kurator</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted line-clamp-3 flex-1">Forum tahunan membahas pelestarian arsip seni rupa dan praktik kuratorial Asia Tenggara.</p>
+                <a href="#berita-1" data-design-text-token="label-lg" class="font-label text-label-lg text-accent hover:text-accent-700 inline-flex items-center gap-1 pt-2">
+                  Baca selengkapnya
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Berita 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded border border-border overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col">
+              <div class="aspect-video w-full bg-sand overflow-hidden">
+                <img src="./images/berita_2.jpg" alt="Mahasiswa Film INSBUD Raih Penghargaan" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex flex-col flex-1 gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">14 Des 2026</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink line-clamp-2">Film Dokumenter Mahasiswa Raih Penghargaan</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted line-clamp-3 flex-1">Karya dokumenter pendek Prodi Film dan Televisi terpilih sebagai film terbaik di festival Asia.</p>
+                <a href="#berita-2" data-design-text-token="label-lg" class="font-label text-label-lg text-accent hover:text-accent-700 inline-flex items-center gap-1 pt-2">
+                  Baca selengkapnya
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Berita 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded border border-border overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col">
+              <div class="aspect-video w-full bg-sand overflow-hidden">
+                <img src="./images/berita_3.jpg" alt="Kolaborasi Gamelan dan Musik Kamar" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex flex-col flex-1 gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">9 Des 2026</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink line-clamp-2">Lokakarya Gamelan &amp; Musik Kamar</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted line-clamp-3 flex-1">Kolaborasi komposer muda Prodi Karawitan dan Seni Musik melahirkan repertoar hibrida baru.</p>
+                <a href="#berita-3" data-design-text-token="label-lg" class="font-label text-label-lg text-accent hover:text-accent-700 inline-flex items-center gap-1 pt-2">
+                  Baca selengkapnya
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Daftar Pengumuman (4 kolom) -->
+        <aside id="pengumuman" class="col-span-4">
+          <div class="flex items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Pengumuman</h2>
+              <div class="w-12 h-1 bg-accent mt-3"></div>
+            </div>
+            <a href="#semua-pengumuman" data-design-text-token="label-lg" class="font-label text-label-lg text-accent-700 hover:text-ink">Semua</a>
+          </div>
+
+          <div class="bg-surface rounded border border-border p-6 shadow-[0_1px_2px_rgba(28,25,23,0.08)] flex flex-col divide-y divide-border">
+            <a href="#pengumuman-1" class="group py-3.5 first:pt-0 flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46" />
+              </svg>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-ink group-hover:text-accent transition-colors duration-state-change line-clamp-2">Pendaftaran Seleksi Portofolio Jalur Prestasi 2027</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted mt-1">Berlaku s.d. 28 Februari 2027</p>
+              </div>
+            </a>
+
+            <a href="#pengumuman-2" class="group py-3.5 flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46" />
+              </svg>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-ink group-hover:text-accent transition-colors duration-state-change line-clamp-2">Jadwal Unggah Karya Tugas Akhir Semester Gasal</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted mt-1">15 Desember 2026</p>
+              </div>
+            </a>
+
+            <a href="#pengumuman-3" class="group py-3.5 flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46" />
+              </svg>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-ink group-hover:text-accent transition-colors duration-state-change line-clamp-2">Beasiswa Residensi Seniman Muda Yayasan Nusantara</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted mt-1">10 Desember 2026</p>
+              </div>
+            </a>
+
+            <a href="#pengumuman-4" class="group py-3.5 last:pb-0 flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46" />
+              </svg>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-ink group-hover:text-accent transition-colors duration-state-change line-clamp-2">Jam Kunjungan Galeri Selama Libur Natal &amp; Tahun Baru</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted mt-1">5 Desember 2026</p>
+              </div>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. Program Studi (Grid 6 Kartu) -->
+    <section id="program-studi" class="bg-bg py-section-lg">
+      <div class="max-w-[1200px] mx-auto px-6">
+        <div class="mb-10">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Program Studi</h2>
+          <div class="w-12 h-1 bg-accent mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Prodi 1: Seni Rupa -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="outlined" class="bg-surface rounded border border-border p-6 shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-full bg-sand text-ink flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" />
+              </svg>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Seni Rupa Murni</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted mt-1">Sarjana (S1) · Fakultas Seni Rupa</p>
+            </div>
+            <div class="mt-auto pt-1">
+              <span data-design-text-token="label-sm" class="inline-block px-3 py-1 rounded-full bg-sand text-accent-700 font-label text-label-sm">Akreditasi Unggul</span>
+            </div>
+          </article>
+
+          <!-- Prodi 2: Seni Tari -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="outlined" class="bg-surface rounded border border-border p-6 shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-full bg-sand text-ink flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
+              </svg>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Seni Tari Nusantara</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted mt-1">Sarjana (S1) · Fakultas Seni Pertunjukan</p>
+            </div>
+            <div class="mt-auto pt-1">
+              <span data-design-text-token="label-sm" class="inline-block px-3 py-1 rounded-full bg-sand text-accent-700 font-label text-label-sm">Akreditasi Unggul</span>
+            </div>
+          </article>
+
+          <!-- Prodi 3: Seni Musik -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="outlined" class="bg-surface rounded border border-border p-6 shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-full bg-sand text-ink flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 9 10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z" />
+              </svg>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Seni Musik</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted mt-1">Sarjana (S1) · Fakultas Seni Pertunjukan</p>
+            </div>
+            <div class="mt-auto pt-1">
+              <span data-design-text-token="label-sm" class="inline-block px-3 py-1 rounded-full bg-sand text-accent-700 font-label text-label-sm">Akreditasi Baik Sekali</span>
+            </div>
+          </article>
+
+          <!-- Prodi 4: Film dan Televisi -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="outlined" class="bg-surface rounded border border-border p-6 shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-full bg-sand text-ink flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
+              </svg>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Film dan Televisi</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted mt-1">Sarjana Terapan (D4) · Fakultas Seni Media Rekam</p>
+            </div>
+            <div class="mt-auto pt-1">
+              <span data-design-text-token="label-sm" class="inline-block px-3 py-1 rounded-full bg-sand text-accent-700 font-label text-label-sm">Akreditasi Baik Sekali</span>
+            </div>
+          </article>
+
+          <!-- Prodi 5: Desain Komunikasi Visual -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="outlined" class="bg-surface rounded border border-border p-6 shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-full bg-sand text-ink flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+              </svg>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Desain Komunikasi Visual</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted mt-1">Sarjana (S1) · Fakultas Seni Rupa</p>
+            </div>
+            <div class="mt-auto pt-1">
+              <span data-design-text-token="label-sm" class="inline-block px-3 py-1 rounded-full bg-sand text-accent-700 font-label text-label-sm">Akreditasi Unggul</span>
+            </div>
+          </article>
+
+          <!-- Prodi 6: Karawitan -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="outlined" class="bg-surface rounded border border-border p-6 shadow-[0_1px_2px_rgba(28,25,23,0.08)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.14)] transition-shadow duration-state-change flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-full bg-sand text-ink flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+              </svg>
+            </div>
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Seni Karawitan</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted mt-1">Sarjana (S1) · Fakultas Seni Pertunjukan</p>
+            </div>
+            <div class="mt-auto pt-1">
+              <span data-design-text-token="label-sm" class="inline-block px-3 py-1 rounded-full bg-sand text-accent-700 font-label text-label-sm">Akreditasi Unggul</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Fasilitas (Grid Foto 4:3) -->
+    <section id="fasilitas" class="bg-sand py-section-lg">
+      <div class="max-w-[1200px] mx-auto px-6">
+        <div class="mb-10">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Fasilitas Kampus</h2>
+          <div class="w-12 h-1 bg-accent mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-lg">
+          <div class="group relative aspect-[4/3] rounded overflow-hidden bg-ink">
+            <img src="./images/fasilitas_1.jpg" alt="Galeri Utama INSBUD" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-state-change" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Galeri Utama</h3>
+            </div>
+          </div>
+
+          <div class="group relative aspect-[4/3] rounded overflow-hidden bg-ink">
+            <img src="./images/fasilitas_2.jpg" alt="Studio Seni Rupa & Patung" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-state-change" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Studio Seni Rupa</h3>
+            </div>
+          </div>
+
+          <div class="group relative aspect-[4/3] rounded overflow-hidden bg-ink">
+            <img src="./images/fasilitas_3.jpg" alt="Teater Arena Pertunjukan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-state-change" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Teater Arena</h3>
+            </div>
+          </div>
+
+          <div class="group relative aspect-[4/3] rounded overflow-hidden bg-ink">
+            <img src="./images/fasilitas_4.jpg" alt="Laboratorium Musik & Karawitan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-state-change" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">Laboratorium Musik</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Testimoni (Kartu dengan Foto Bulat & Indikator) -->
+    <section id="testimoni" class="bg-bg py-section-lg" data-testimoni-slider>
+      <div class="max-w-[1200px] mx-auto px-6">
+        <div class="text-center mb-10 flex flex-col items-center">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Testimoni Sivitas &amp; Alumni</h2>
+          <div class="w-12 h-1 bg-accent mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Testimoni 1 -->
+          <article class="bg-surface rounded border border-border p-6 shadow-[0_1px_2px_rgba(28,25,23,0.08)] flex flex-col gap-4">
+            <span class="font-headline text-headline-lg text-accent leading-none" aria-hidden="true">“</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md italic text-text flex-1">
+              Kebebasan berkarya di studio dan bimbingan kuratorial dosen membentuk karakter artistik saya hingga menembus pameran internasional.
+            </p>
+            <div class="flex items-center gap-4 pt-3 border-t border-border">
+              <img src="./images/testimoni_1.jpg" alt="Foto Nadia Paramita" class="w-16 h-16 rounded-full object-cover shrink-0" />
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Nadia Paramita</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Alumni Seni Rupa 2021</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Testimoni 2 -->
+          <article class="bg-surface rounded border border-border p-6 shadow-[0_1px_2px_rgba(28,25,23,0.08)] flex flex-col gap-4">
+            <span class="font-headline text-headline-lg text-accent leading-none" aria-hidden="true">“</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md italic text-text flex-1">
+              Kolaborasi lintas prodi antara DKV, Film, dan Karawitan membuat setiap proyek tugas akhir terasa hidup dan relevan dengan industri kreatif.
+            </p>
+            <div class="flex items-center gap-4 pt-3 border-t border-border">
+              <img src="./images/testimoni_2.jpg" alt="Foto Bagas Prasetyo" class="w-16 h-16 rounded-full object-cover shrink-0" />
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Bagas Prasetyo</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Mahasiswa DKV Semester 6</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Testimoni 3 -->
+          <article class="bg-surface rounded border border-border p-6 shadow-[0_1px_2px_rgba(28,25,23,0.08)] flex flex-col gap-4">
+            <span class="font-headline text-headline-lg text-accent leading-none" aria-hidden="true">“</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md italic text-text flex-1">
+              Di INSBUD, tradisi tari Nusantara tidak hanya dipelajari sebagai hafalan gerak, tetapi digali maknanya untuk panggung masa kini.
+            </p>
+            <div class="flex items-center gap-4 pt-3 border-t border-border">
+              <img src="./images/testimoni_3.jpg" alt="Foto Ratna Dewi" class="w-16 h-16 rounded-full object-cover shrink-0" />
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Ratna Dewi</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Alumni Seni Tari 2019</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Indikator Titik -->
+        <div class="flex items-center justify-center gap-2 mt-8" aria-label="Indikator testimoni">
+          <span class="w-6 h-2 rounded-full bg-accent"></span>
+          <span class="w-2 h-2 rounded-full bg-border"></span>
+          <span class="w-2 h-2 rounded-full bg-border"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. Footer Gelap -->
+  <footer class="bg-ink text-on-ink">
+    <div class="max-w-[1200px] mx-auto px-6 py-16 grid grid-cols-12 gap-gutter-xl">
+      <!-- Identitas & Alamat -->
+      <div class="col-span-4 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-sm bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+            </svg>
+          </div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">INSBUD</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 max-w-xs">
+          Institut Seni dan Budaya Nusantara. Jalan Seni Nusantara No. 88, Sewon, Bantul, DI Yogyakarta 55188.
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70">
+          Telp: (0274) 379-133 · humas@insbud.ac.id
+        </p>
+      </div>
+
+      <!-- Tautan Cepat -->
+      <div class="col-span-3 flex flex-col gap-3">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-ink">Tautan Cepat</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#profil" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Profil &amp; Visi Misi</a></li>
+          <li><a href="#program-studi" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Program Studi</a></li>
+          <li><a href="#fasilitas" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Fasilitas Kampus</a></li>
+          <li><a href="#galeri" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Galeri Karya</a></li>
+          <li><a href="#pameran" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Agenda Pameran</a></li>
+          <li><a href="#berita" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Berita &amp; Pengumuman</a></li>
+        </ul>
+      </div>
+
+      <!-- Sistem Informasi -->
+      <div class="col-span-3 flex flex-col gap-3">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-ink">Sistem Informasi</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#siakad" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Portal Akademik (SIAKAD)</a></li>
+          <li><a href="#pmb" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Penerimaan Mahasiswa Baru</a></li>
+          <li><a href="#perpus" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Perpustakaan Digital</a></li>
+          <li><a href="#repositori" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Repositori Karya Ilmiah</a></li>
+          <li><a href="#jurnal" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">E-Jurnal Seni Nusantara</a></li>
+        </ul>
+      </div>
+
+      <!-- Media Sosial -->
+      <div class="col-span-2 flex flex-col gap-3">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-ink">Ikuti Kami</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#ig" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">Instagram</a></li>
+          <li><a href="#yt" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">YouTube</a></li>
+          <li><a href="#x" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light transition-colors duration-state-change">X (Twitter)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-on-ink/15">
+      <div class="max-w-[1200px] mx-auto px-6 py-5 flex items-center justify-between">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink/70">© 2026 Institut Seni dan Budaya Nusantara (INSBUD). Hak cipta dilindungi.</p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink/70">Portal Resmi Kampus Seni &amp; Budaya</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hero Slider Script (6s auto-advance, pause on hover, arrows & dots) -->
+  <script>
+    (function () {
+      const slider = document.querySelector('[data-hero-slider]');
+      if (!slider) return;
+      const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+      const dots = Array.from(slider.querySelectorAll('[data-hero-dot]'));
+      const prevBtn = slider.querySelector('[data-hero-prev]');
+      const nextBtn = slider.querySelector('[data-hero-next]');
+      let current = 0;
+      let timer = null;
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === current;
+          slide.classList.toggle('opacity-100', active);
+          slide.classList.toggle('z-10', active);
+          slide.classList.toggle('opacity-0', !active);
+          slide.classList.toggle('z-0', !active);
+          slide.classList.toggle('pointer-events-none', !active);
+        });
+        dots.forEach((dot, i) => {
+          const active = i === current;
+          dot.setAttribute('aria-selected', String(active));
+          dot.classList.toggle('w-8', active);
+          dot.classList.toggle('bg-accent', active);
+          dot.classList.toggle('w-2.5', !active);
+          dot.classList.toggle('bg-on-ink/50', !active);
+        });
+      }
+
+      function startAuto() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        stopAuto();
+        timer = setInterval(() => showSlide(current + 1), 6000);
+      }
+
+      function stopAuto() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      prevBtn && prevBtn.addEventListener('click', () => { showSlide(current - 1); startAuto(); });
+      nextBtn && nextBtn.addEventListener('click', () => { showSlide(current + 1); startAuto(); });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { showSlide(i); startAuto(); }));
+
+      slider.addEventListener('mouseenter', stopAuto);
+      slider.addEventListener('mouseleave', startAuto);
+      startAuto();
+    })();
+  </script>
+</body>
+</html>

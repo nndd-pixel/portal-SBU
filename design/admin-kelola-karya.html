@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Karya — Admin Portal INSBUD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-text font-body antialiased min-h-screen flex">
+
+  <!-- Sidebar Kiri Gelap -->
+  <aside class="w-64 shrink-0 bg-ink text-on-ink min-h-screen flex flex-col border-r border-ink-700">
+    <div class="h-[72px] px-gutter-lg flex items-center gap-gutter-md border-b border-ink-700 shrink-0">
+      <div class="w-9 h-9 rounded-sm bg-accent text-on-accent flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+        </svg>
+      </div>
+      <div class="flex flex-col leading-tight">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink tracking-tight">INSBUD</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-border">Panel Admin</span>
+      </div>
+    </div>
+
+    <nav aria-label="Navigasi admin" class="flex-1 px-gutter-md py-gutter-base flex flex-col gap-gutter-xs">
+      <a href="./admin-dashboard.html" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#hero-slider" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Z" />
+        </svg>
+        <span>Hero Slider</span>
+      </a>
+      <a href="#sambutan" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
+        </svg>
+        <span>Sambutan</span>
+      </a>
+      <a href="#visi-misi" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+        </svg>
+        <span>Visi Misi</span>
+      </a>
+      <a href="#berita" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5" />
+        </svg>
+        <span>Berita</span>
+      </a>
+      <a href="#pengumuman" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46" />
+        </svg>
+        <span>Pengumuman</span>
+      </a>
+      <a href="#program-studi" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342" />
+        </svg>
+        <span>Program Studi</span>
+      </a>
+      <a href="#fasilitas" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+        </svg>
+        <span>Fasilitas</span>
+      </a>
+      <a href="#testimoni" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
+        </svg>
+        <span>Testimoni</span>
+      </a>
+      <a href="./admin-kelola-karya.html" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg bg-accent text-on-accent rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" />
+        </svg>
+        <span>Karya</span>
+      </a>
+      <a href="./admin-kelola-pameran.html" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+        </svg>
+        <span>Pameran</span>
+      </a>
+      <a href="#tautan" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+        </svg>
+        <span>Tautan</span>
+      </a>
+      <a href="#pengguna" data-design-text-token="body-sm" class="font-body text-body-sm text-border hover:bg-ink-700 hover:text-on-ink rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+        </svg>
+        <span>Pengguna</span>
+      </a>
+    </nav>
+
+    <div class="p-gutter-md border-t border-ink-700">
+      <a href="./beranda.html" data-design-text-token="label-sm" class="font-label text-label-sm text-border hover:text-on-ink flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded hover:bg-ink-700 transition-colors duration-state-change ease-state-change">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+        </svg>
+        <span>Lihat Portal Publik</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Area Konten Utama -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Header Admin -->
+    <header class="sticky top-0 z-30 h-[72px] bg-surface border-b border-border px-gutter-xl flex items-center justify-between gap-gutter-lg shrink-0">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Kelola Karya</h1>
+      </div>
+      <div class="flex items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-full bg-sand text-ink flex items-center justify-center font-label text-label-sm border border-border">
+            RS
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Ratna Sari Dewi, M.Sn.</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Kurator Utama</span>
+          </div>
+        </div>
+        <a
+          href="./admin-login.html"
+          data-design-text-token="label-lg"
+          class="font-label text-label-lg text-ink bg-surface hover:bg-sand border border-border rounded px-gutter-base py-gutter-sm flex items-center gap-gutter-sm transition-colors duration-state-change ease-state-change"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+          </svg>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-[1120px] w-full">
+      <!-- Toolbar Tabel Karya -->
+      <section aria-labelledby="daftar-karya-heading" class="flex flex-col gap-gutter-base">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-base">
+          <div>
+            <h2 id="daftar-karya-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Daftar Koleksi Karya</h2>
+            <div class="w-12 h-1 bg-accent mt-gutter-sm"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="relative w-72">
+              <label for="search-karya" class="sr-only">Cari karya atau seniman</label>
+              <input
+                id="search-karya"
+                type="search"
+                placeholder="Cari judul atau seniman..."
+                class="w-full h-10 pl-9 pr-3 rounded-sm bg-surface border border-border text-body-sm text-ink placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent"
+              />
+              <svg class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+              </svg>
+            </div>
+            <a
+              href="#form-karya"
+              id="btn-tambah-karya"
+              data-design-text-token="label-lg"
+              class="font-label text-label-lg bg-accent hover:bg-accent-700 text-on-accent rounded px-gutter-base py-gutter-sm flex items-center gap-gutter-sm transition-colors duration-state-change ease-state-change"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span>Tambah Karya</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tabel Karya -->
+        <div class="bg-surface border border-border rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sand border-b border-border">
+                <th scope="col" class="py-gutter-md px-gutter-base font-label text-label-sm text-ink">Gambar</th>
+                <th scope="col" class="py-gutter-md px-gutter-base font-label text-label-sm text-ink">Judul Karya</th>
+                <th scope="col" class="py-gutter-md px-gutter-base font-label text-label-sm text-ink">Seniman</th>
+                <th scope="col" class="py-gutter-md px-gutter-base font-label text-label-sm text-ink">Kategori</th>
+                <th scope="col" class="py-gutter-md px-gutter-base font-label text-label-sm text-ink">Status</th>
+                <th scope="col" class="py-gutter-md px-gutter-base font-label text-label-sm text-ink text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="karya-tbody" class="divide-y divide-border">
+              <tr data-title="senja di lereng merapi bagus santoso" class="hover:bg-bg transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md px-gutter-base">
+                  <img src="./images/karya_1.jpg" alt="Senja di Lereng Merapi" class="w-12 h-12 rounded-sm object-cover border border-border">
+                </td>
+                <td class="py-gutter-md px-gutter-base">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Senja di Lereng Merapi</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+                  </div>
+                </td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-ink">Bagus Santoso</td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-text-muted">Lukisan</td>
+                <td class="py-gutter-md px-gutter-base">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-ongoing-bg text-status-ongoing-text font-label text-label-sm">Terbit</span>
+                </td>
+                <td class="py-gutter-md px-gutter-base text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="btn-edit-karya px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-sand font-label text-label-sm text-ink" data-judul="Senja di Lereng Merapi" data-seniman="Bagus Santoso" data-kategori="Lukisan">Ubah</button>
+                    <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-bg font-label text-label-sm text-danger">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-title="harmoni tenun sumba rina wulandari" class="hover:bg-bg transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md px-gutter-base">
+                  <img src="./images/karya_2.jpg" alt="Harmoni Tenun Sumba" class="w-12 h-12 rounded-sm object-cover border border-border">
+                </td>
+                <td class="py-gutter-md px-gutter-base">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Harmoni Tenun Sumba</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-gold text-ink font-label text-label-sm">Pilihan</span>
+                  </div>
+                </td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-ink">Rina Wulandari</td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-text-muted">Desain</td>
+                <td class="py-gutter-md px-gutter-base">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-ongoing-bg text-status-ongoing-text font-label text-label-sm">Terbit</span>
+                </td>
+                <td class="py-gutter-md px-gutter-base text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="btn-edit-karya px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-sand font-label text-label-sm text-ink" data-judul="Harmoni Tenun Sumba" data-seniman="Rina Wulandari" data-kategori="Desain">Ubah</button>
+                    <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-bg font-label text-label-sm text-danger">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-title="jejak ombak parangtritis dimas pratama" class="hover:bg-bg transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md px-gutter-base">
+                  <img src="./images/karya_3.jpg" alt="Jejak Ombak Parangtritis" class="w-12 h-12 rounded-sm object-cover border border-border">
+                </td>
+                <td class="py-gutter-md px-gutter-base">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Jejak Ombak Parangtritis</span>
+                </td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-ink">Dimas Pratama</td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-text-muted">Fotografi</td>
+                <td class="py-gutter-md px-gutter-base">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-ongoing-bg text-status-ongoing-text font-label text-label-sm">Terbit</span>
+                </td>
+                <td class="py-gutter-md px-gutter-base text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="btn-edit-karya px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-sand font-label text-label-sm text-ink" data-judul="Jejak Ombak Parangtritis" data-seniman="Dimas Pratama" data-kategori="Fotografi">Ubah</button>
+                    <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-bg font-label text-label-sm text-danger">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-title="ruang sunyi pendopo sri hartini" class="hover:bg-bg transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md px-gutter-base">
+                  <img src="./images/karya_4.jpg" alt="Ruang Sunyi Pendopo" class="w-12 h-12 rounded-sm object-cover border border-border">
+                </td>
+                <td class="py-gutter-md px-gutter-base">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Ruang Sunyi Pendopo</span>
+                </td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-ink">Sri Hartini</td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-text-muted">Patung</td>
+                <td class="py-gutter-md px-gutter-base">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-ongoing-bg text-status-ongoing-text font-label text-label-sm">Terbit</span>
+                </td>
+                <td class="py-gutter-md px-gutter-base text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="btn-edit-karya px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-sand font-label text-label-sm text-ink" data-judul="Ruang Sunyi Pendopo" data-seniman="Sri Hartini" data-kategori="Patung">Ubah</button>
+                    <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-bg font-label text-label-sm text-danger">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-title="simfoni bambu arif nugroho" class="hover:bg-bg transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md px-gutter-base">
+                  <img src="./images/karya_5.jpg" alt="Simfoni Bambu" class="w-12 h-12 rounded-sm object-cover border border-border">
+                </td>
+                <td class="py-gutter-md px-gutter-base">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Simfoni Bambu</span>
+                </td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-ink">Arif Nugroho</td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-text-muted">Seni Pertunjukan</td>
+                <td class="py-gutter-md px-gutter-base">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-ended-bg text-status-ended-text font-label text-label-sm">Draf</span>
+                </td>
+                <td class="py-gutter-md px-gutter-base text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="btn-edit-karya px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-sand font-label text-label-sm text-ink" data-judul="Simfoni Bambu" data-seniman="Arif Nugroho" data-kategori="Seni Pertunjukan">Ubah</button>
+                    <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-bg font-label text-label-sm text-danger">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-title="cahaya di balik keramik dewi lestari" class="hover:bg-bg transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md px-gutter-base">
+                  <img src="./images/karya_6.jpg" alt="Cahaya di Balik Keramik" class="w-12 h-12 rounded-sm object-cover border border-border">
+                </td>
+                <td class="py-gutter-md px-gutter-base">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Cahaya di Balik Keramik</span>
+                </td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-ink">Dewi Lestari</td>
+                <td class="py-gutter-md px-gutter-base font-body text-body-sm text-text-muted">Film</td>
+                <td class="py-gutter-md px-gutter-base">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-ongoing-bg text-status-ongoing-text font-label text-label-sm">Terbit</span>
+                </td>
+                <td class="py-gutter-md px-gutter-base text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="btn-edit-karya px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-sand font-label text-label-sm text-ink" data-judul="Cahaya di Balik Keramik" data-seniman="Dewi Lestari" data-kategori="Film">Ubah</button>
+                    <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-bg font-label text-label-sm text-danger">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Paginasi -->
+          <div class="px-gutter-base py-gutter-md border-t border-border bg-bg flex flex-wrap items-center justify-between gap-gutter-base">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted tabular-nums">
+              Menampilkan 1–6 dari 18 karya
+            </span>
+            <nav aria-label="Paginasi tabel karya" class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface text-text-muted font-label text-label-sm">Sebelumnya</button>
+              <button type="button" aria-current="page" class="px-gutter-md py-gutter-xs rounded-sm bg-ink text-on-ink font-label text-label-sm tabular-nums">1</button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-sand text-ink font-label text-label-sm tabular-nums">2</button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-sand text-ink font-label text-label-sm tabular-nums">3</button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-sm border border-border bg-surface hover:bg-sand text-ink font-label text-label-sm">Berikutnya</button>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Tambah Karya -->
+      <section id="form-karya" aria-labelledby="form-karya-heading" class="bg-surface border border-border rounded p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-base border-b border-border pb-gutter-base">
+          <div>
+            <h2 id="form-karya-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Tambah Karya Baru</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Lengkapi informasi kuratorial dan dokumentasi visual karya seni.</p>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-sand text-ink font-label text-label-sm">Formulir Kurasi</span>
+        </div>
+
+        <!-- Contoh Ringkasan Pesan Validasi -->
+        <div id="karya-validation-alert" role="alert" class="border border-danger bg-bg rounded-sm p-gutter-md flex items-start gap-gutter-md">
+          <svg class="w-5 h-5 text-danger shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+          </svg>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-danger">Periksa Kembali Isian Formulir</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink">
+              Terdapat 2 kolom yang belum memenuhi ketentuan: Judul Karya wajib diisi dan berkas gambar belum dipilih.
+            </p>
+          </div>
+        </div>
+
+        <form id="karya-form" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <!-- Judul -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-judul" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Judul Karya *</label>
+            <input id="input-judul" type="text" placeholder="Contoh: Kidung Malam di Kraton" class="h-10 px-gutter-md rounded-sm bg-surface border border-danger text-body-sm text-ink placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent" />
+            <span id="err-judul" data-design-text-token="label-sm" class="font-label text-label-sm text-danger">Judul karya wajib diisi minimal 3 karakter.</span>
+          </div>
+
+          <!-- Seniman -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-seniman" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Nama Seniman *</label>
+            <input id="input-seniman" type="text" value="Bagus Santoso, M.Sn." placeholder="Nama lengkap seniman" class="h-10 px-gutter-md rounded-sm bg-surface border border-border text-body-sm text-ink placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent" />
+          </div>
+
+          <!-- Tahun -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-tahun" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Tahun Penciptaan *</label>
+            <input id="input-tahun" type="number" value="2026" class="h-10 px-gutter-md rounded-sm bg-surface border border-border text-body-sm text-ink tabular-nums focus:border-accent focus:ring-1 focus:ring-accent" />
+          </div>
+
+          <!-- Kategori -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-kategori" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Kategori *</label>
+            <select id="input-kategori" class="h-10 px-gutter-md rounded-sm bg-surface border border-border text-body-sm text-ink focus:border-accent focus:ring-1 focus:ring-accent">
+              <option value="Lukisan">Lukisan</option>
+              <option value="Patung">Patung</option>
+              <option value="Fotografi">Fotografi</option>
+              <option value="Desain">Desain</option>
+              <option value="Seni Pertunjukan">Seni Pertunjukan</option>
+              <option value="Film">Film</option>
+            </select>
+          </div>
+
+          <!-- Medium -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-medium" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Medium</label>
+            <input id="input-medium" type="text" value="Cat minyak dan arang di atas kanvas" class="h-10 px-gutter-md rounded-sm bg-surface border border-border text-body-sm text-ink focus:border-accent focus:ring-1 focus:ring-accent" />
+          </div>
+
+          <!-- Dimensi -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-dimensi" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Dimensi</label>
+            <input id="input-dimensi" type="text" value="140 × 100 cm" class="h-10 px-gutter-md rounded-sm bg-surface border border-border text-body-sm text-ink tabular-nums focus:border-accent focus:ring-1 focus:ring-accent" />
+          </div>
+
+          <!-- Status -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-status" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Status Publikasi</label>
+            <select id="input-status" class="h-10 px-gutter-md rounded-sm bg-surface border border-border text-body-sm text-ink focus:border-accent focus:ring-1 focus:ring-accent">
+              <option value="Terbit">Terbit</option>
+              <option value="Draf">Draf</option>
+            </select>
+          </div>
+
+          <!-- Unggah Gambar -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-gambar" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Unggah Gambar Karya *</label>
+            <label for="input-gambar" class="h-10 px-gutter-md rounded-sm bg-bg border border-dashed border-danger flex items-center justify-between cursor-pointer hover:bg-sand transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Pilih berkas JPG atau PNG (maks. 5 MB)</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-700">Telusuri</span>
+              <input id="input-gambar" type="file" accept="image/*" class="sr-only" />
+            </label>
+            <span id="err-gambar" data-design-text-token="label-sm" class="font-label text-label-sm text-danger">Berkas gambar karya wajib diunggah sebelum menyimpan.</span>
+          </div>
+
+          <!-- Deskripsi -->
+          <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <label for="input-deskripsi" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Deskripsi &amp; Catatan Kuratorial</label>
+            <textarea id="input-deskripsi" rows="3" class="p-gutter-md rounded-sm bg-surface border border-border text-body-sm text-ink focus:border-accent focus:ring-1 focus:ring-accent">Eksplorasi gradasi cahaya senja pada siluet arsitektur Jawa dengan sapuan kuas ekspresif dan pigmen tanah terakota.</textarea>
+          </div>
+
+          <!-- Kotak Centang Karya Pilihan -->
+          <div class="md:col-span-2 flex items-center gap-gutter-md pt-gutter-xs">
+            <input id="input-pilihan" type="checkbox" checked class="w-4 h-4 rounded-sm border-border text-accent focus:ring-accent" />
+            <label for="input-pilihan" data-design-text-token="body-sm" class="font-body text-body-sm text-ink">
+              Tandai sebagai <strong class="font-semibold">Karya Pilihan</strong> (ditampilkan di bagian Karya Pilihan pada Beranda)
+            </label>
+          </div>
+
+          <!-- Tombol Simpan & Batal -->
+          <div class="md:col-span-2 pt-gutter-base border-t border-border flex items-center justify-end gap-gutter-md">
+            <button type="reset" id="btn-batal-karya" data-design-text-token="label-lg" class="font-label text-label-lg px-gutter-lg py-gutter-sm rounded border border-border bg-surface hover:bg-sand text-ink transition-colors duration-state-change ease-state-change">
+              Batal
+            </button>
+            <button type="submit" data-design-text-token="label-lg" class="font-label text-label-lg px-gutter-lg py-gutter-sm rounded bg-accent hover:bg-accent-700 text-on-accent transition-colors duration-state-change ease-state-change">
+              Simpan
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('search-karya');
+      const rows = document.querySelectorAll('#karya-tbody tr');
+      const formHeading = document.getElementById('form-karya-heading');
+      const inputJudul = document.getElementById('input-judul');
+      const inputSeniman = document.getElementById('input-seniman');
+      const inputKategori = document.getElementById('input-kategori');
+      const alertBox = document.getElementById('karya-validation-alert');
+
+      searchInput.addEventListener('input', function () {
+        const q = searchInput.value.trim().toLowerCase();
+        rows.forEach(function (row) {
+          const text = row.getAttribute('data-title') || '';
+          row.hidden = q !== '' && !text.includes(q);
+        });
+      });
+
+      document.querySelectorAll('.btn-edit-karya').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          formHeading.textContent = 'Ubah Data Karya';
+          inputJudul.value = btn.getAttribute('data-judul') || '';
+          inputSeniman.value = btn.getAttribute('data-seniman') || '';
+          inputKategori.value = btn.getAttribute('data-kategori') || 'Lukisan';
+          alertBox.hidden = true;
+          document.getElementById('form-karya').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('btn-batal-karya').addEventListener('click', function () {
+        formHeading.textContent = 'Tambah Karya Baru';
+        alertBox.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>

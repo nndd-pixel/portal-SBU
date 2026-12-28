@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography — Portal INSBUD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-bg text-text font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-ink mb-2">Tipografi (Typography)</h1>
+    <p class="text-body-md text-text-muted">
+      Hierarki tipografi Portal INSBUD memadukan Playfair Display untuk judul berkarakter dan Inter untuk keterbacaan isi yang jernih.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-ink mb-2">Hero &amp; Judul Bagian (Display &amp; Headline)</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Judul Hero digunakan pada banner utama, sedangkan H2 judul bagian selalu dilengkapi garis aksen terakota 48 × 3 px di bawahnya.
+    </p>
+    <div class="flex flex-col gap-6">
+      <!-- COMPONENT: typography-display -->
+      <h1
+        data-component-id="typography-display"
+        data-component-type="typography"
+        data-component-variant="display"
+        data-design-text-token="hero"
+        class="font-hero text-hero text-ink"
+      >Merawat Tradisi, Mencipta Masa Depan</h1>
+
+      <!-- COMPONENT: typography-section-heading -->
+      <div
+        data-component-id="typography-section-heading"
+        data-component-type="typography"
+        data-component-variant="headline"
+      >
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Karya Pilihan Kuratorial</h2>
+        <div class="w-12 h-[3px] bg-accent mt-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-ink mb-2">Teks Isi (Body)</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Teks paragraf berjarak baris 1.7 untuk kenyamanan membaca pada sambutan, berita, dan deskripsi karya.
+    </p>
+    <div class="flex flex-col gap-4 max-w-prose">
+      <!-- COMPONENT: typography-body -->
+      <p
+        data-component-id="typography-body"
+        data-component-type="typography"
+        data-component-variant="body"
+        data-design-text-token="body-md"
+        class="font-body text-body-md text-text"
+      >Institut Seni dan Budaya Nusantara hadir sebagai ruang perjumpaan antara akar tradisi luhur dan eksplorasi seni kontemporer lintas disiplin.</p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-ink mb-2">Label &amp; Metadata</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Digunakan untuk tanggal terbit, nama seniman, dan label kategori.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: typography-label -->
+      <span
+        data-component-id="typography-label"
+        data-component-type="typography"
+        data-component-variant="label"
+        data-design-text-token="label-sm"
+        class="font-label text-label-sm text-text-muted"
+      >14 Desember 2026 · Galeri Utama INSBUD</span>
+    </div>
+  </section>
+
+</body>
+</html>

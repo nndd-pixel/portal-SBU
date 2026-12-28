@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — Portal INSBUD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-bg text-text font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-ink mb-2">Label &amp; Status (Badge)</h1>
+    <p class="text-body-md text-text-muted">
+      Penanda status pameran, karya pilihan kuratorial, dan akreditasi program studi.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-ink mb-2">Status Pameran</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Dipasang di sudut poster pameran untuk membedakan agenda yang sedang berlangsung, akan datang, dan selesai.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: badge-status-ongoing -->
+      <span
+        data-component-id="badge-status-ongoing"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-status-ongoing-bg text-status-ongoing-text"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Berlangsung</span>
+      </span>
+
+      <!-- COMPONENT: badge-status-upcoming -->
+      <span
+        data-component-id="badge-status-upcoming"
+        data-component-type="badge"
+        data-component-variant="warning"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-status-upcoming-bg text-status-upcoming-text"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Akan Datang</span>
+      </span>
+
+      <!-- COMPONENT: badge-status-ended -->
+      <span
+        data-component-id="badge-status-ended"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-status-ended-bg text-status-ended-text"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Selesai</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-ink mb-2">Pilihan Kuratorial &amp; Akreditasi</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Label emas tua untuk karya pilihan dan label sand untuk status akreditasi prodi.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: badge-featured -->
+      <span
+        data-component-id="badge-featured"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-gold text-ink"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pilihan</span>
+      </span>
+
+      <!-- COMPONENT: badge-accreditation -->
+      <span
+        data-component-id="badge-accreditation"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-sand text-accent-700"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Akreditasi Unggul</span>
+      </span>
+    </div>
+  </section>
+
+</body>
+</html>

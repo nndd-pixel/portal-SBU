@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simposium Seni Rupa Nusantara — Berita INSBUD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="bg-bg text-text font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 h-[72px] bg-bg border-b border-border">
+    <div class="max-w-[1200px] mx-auto px-6 h-full flex items-center justify-between gap-6">
+      <a href="./beranda.html" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+        <div class="w-10 h-10 rounded-sm bg-ink text-on-ink flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink tracking-tight">INSBUD</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Nusantara</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-5">
+        <a href="./beranda.html" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Beranda</a>
+        <a href="./beranda.html#profil" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Profil</a>
+        <a href="./beranda.html#program-studi" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Program Studi</a>
+        <a href="./beranda.html#fasilitas" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Fasilitas</a>
+        <a href="./galeri-karya.html" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Galeri</a>
+        <a href="./agenda-pameran.html" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Pameran</a>
+        <a href="./daftar-berita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-accent border-b-2 border-accent py-1 whitespace-nowrap">Berita</a>
+        <a href="./beranda.html#pengumuman" data-design-text-token="body-sm" class="font-body text-body-sm text-ink hover:text-accent transition-colors duration-state-change py-1 whitespace-nowrap">Pengumuman</a>
+      </nav>
+
+      <form role="search" class="relative w-52 shrink-0">
+        <label for="portal-search" class="sr-only">Cari di portal INSBUD</label>
+        <input
+          id="portal-search"
+          type="search"
+          placeholder="Cari karya, agenda..."
+          class="w-full h-10 pl-9 pr-3 rounded-sm bg-surface border border-border text-body-sm text-ink placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent"
+        />
+        <svg class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </svg>
+      </form>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Breadcrumb -->
+    <div class="bg-bg border-b border-border">
+      <div class="max-w-[1200px] mx-auto px-6 py-4 flex items-center gap-2 text-body-sm text-text-muted">
+        <a href="./daftar-berita.html" class="hover:text-accent transition-colors duration-state-change">Berita</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-medium">Simposium Seni Rupa Nusantara Hadirkan 40 Kurator Asia Tenggara</span>
+      </div>
+    </div>
+
+    <!-- Artikel Berita -->
+    <article class="bg-bg py-section-md">
+      <div class="max-w-3xl mx-auto px-6 flex flex-col gap-6">
+        <div class="flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="self-start px-3 py-1 rounded-full bg-sand text-accent-700 font-label text-label-sm">Liputan Akademik</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink text-balance">
+            Simposium Seni Rupa Nusantara Hadirkan 40 Kurator Asia Tenggara
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">
+            Oleh Tim Humas INSBUD · 18 Desember 2026
+          </p>
+        </div>
+
+        <figure class="flex flex-col gap-2">
+          <img src="./images/berita_1.jpg" alt="Suasana Simposium Seni Rupa Nusantara di Auditorium Utama INSBUD" class="w-full aspect-video object-cover rounded" />
+          <figcaption data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">
+            Sesi diskusi panel pembuka Simposium Seni Rupa Nusantara di Auditorium Utama INSBUD, Yogyakarta.
+          </figcaption>
+        </figure>
+
+        <div class="flex flex-col gap-5 text-body-md text-text text-pretty">
+          <p>
+            Institut Seni dan Budaya Nusantara (INSBUD) sukses menyelenggarakan Simposium Seni Rupa Nusantara 2026 yang mempertemukan 40 kurator, peneliti seni, dan pengelola galeri dari Indonesia, Malaysia, Thailand, Singapura, serta Filipina. Mengusung tema "Arsip Hidup dan Praktik Kuratorial Masa Kini", forum selama tiga hari ini berlangsung di Auditorium Utama Kampus INSBUD.
+          </p>
+          <p>
+            Dalam pidato pembukaannya, Rektor INSBUD Prof. Dr. Hendra Wijaya, M.Sn. menekankan pentingnya mendokumentasikan proses penciptaan karya seni rupa secara sistematis agar dapat dipelajari lintas generasi. Digitalisasi arsip pameran dan katalog karya menjadi salah satu fokus utama yang dibahas bersama para peserta.
+          </p>
+          <blockquote class="border-l-4 border-accent pl-5 py-1 italic font-headline text-headline-sm text-ink">
+            "Kurasi bukan sekadar menata karya di dinding galeri, melainkan merawat ingatan kolektif dan membuka percakapan baru bagi publik."
+          </blockquote>
+          <p>
+            Selain diskusi panel, para peserta simposium juga diajak meninjau pameran Biennale Seni Rupa Nusantara 2026 di Galeri Utama INSBUD serta berdialog langsung dengan mahasiswa Program Studi Seni Rupa Murni dan Desain Komunikasi Visual. Hasil rumusan simposium akan diterbitkan dalam edisi khusus E-Jurnal Seni Nusantara pada awal tahun 2027.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Berita Terkait -->
+    <section class="bg-sand py-section-md">
+      <div class="max-w-[1200px] mx-auto px-6">
+        <div class="flex items-end justify-between gap-6 mb-8">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Berita Terkait</h2>
+            <div class="w-12 h-1 bg-accent mt-3"></div>
+          </div>
+          <a href="./daftar-berita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-accent-700 hover:text-ink">Lihat Semua Berita</a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface rounded border border-border overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.08)] flex flex-col">
+            <div class="aspect-video w-full bg-sand overflow-hidden">
+              <img src="./images/berita_2.jpg" alt="Film Dokumenter Mahasiswa Raih Penghargaan" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex flex-col flex-1 gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">14 Desember 2026</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink line-clamp-2">Film Dokumenter Mahasiswa Raih Penghargaan Festival Asia</h3>
+              <a href="DetailBerita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-accent hover:text-accent-700 mt-auto pt-2">Baca selengkapnya →</a>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded border border-border overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.08)] flex flex-col">
+            <div class="aspect-video w-full bg-sand overflow-hidden">
+              <img src="./images/berita_3.jpg" alt="Lokakarya Gamelan dan Musik Kamar" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex flex-col flex-1 gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">9 Desember 2026</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink line-clamp-2">Lokakarya Gamelan &amp; Musik Kamar Lahirkan Repertoar Baru</h3>
+              <a href="DetailBerita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-accent hover:text-accent-700 mt-auto pt-2">Baca selengkapnya →</a>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded border border-border overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.08)] flex flex-col">
+            <div class="aspect-video w-full bg-sand overflow-hidden">
+              <img src="./images/berita_4.jpg" alt="Pameran Tugas Akhir DKV" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex flex-col flex-1 gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">2 Desember 2026</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink line-clamp-2">Pameran Tugas Akhir DKV Angkat Riset Aksara Daerah</h3>
+              <a href="DetailBerita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-accent hover:text-accent-700 mt-auto pt-2">Baca selengkapnya →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Gelap -->
+  <footer class="bg-ink text-on-ink">
+    <div class="max-w-[1200px] mx-auto px-6 py-16 grid grid-cols-12 gap-gutter-xl">
+      <div class="col-span-4 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-sm bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+            </svg>
+          </div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-ink">INSBUD</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 max-w-xs">
+          Institut Seni dan Budaya Nusantara. Jalan Seni Nusantara No. 88, Sewon, Bantul, DI Yogyakarta 55188.
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70">
+          Telp: (0274) 379-133 · humas@insbud.ac.id
+        </p>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-3">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-ink">Tautan Cepat</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="./beranda.html#profil" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Profil &amp; Visi Misi</a></li>
+          <li><a href="./beranda.html#program-studi" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Program Studi</a></li>
+          <li><a href="./beranda.html#fasilitas" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Fasilitas Kampus</a></li>
+          <li><a href="./galeri-karya.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Galeri Karya</a></li>
+          <li><a href="./agenda-pameran.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Agenda Pameran</a></li>
+          <li><a href="./daftar-berita.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Berita &amp; Pengumuman</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-3">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-ink">Sistem Informasi</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#siakad" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Portal Akademik (SIAKAD)</a></li>
+          <li><a href="#pmb" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Penerimaan Mahasiswa Baru</a></li>
+          <li><a href="#perpus" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Perpustakaan Digital</a></li>
+          <li><a href="#repositori" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Repositori Karya Ilmiah</a></li>
+          <li><a href="#jurnal" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">E-Jurnal Seni Nusantara</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-2 flex flex-col gap-3">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-ink">Ikuti Kami</h3>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#ig" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">Instagram</a></li>
+          <li><a href="#yt" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">YouTube</a></li>
+          <li><a href="#x" data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/70 hover:text-accent-light">X (Twitter)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-on-ink/15">
+      <div class="max-w-[1200px] mx-auto px-6 py-5 flex items-center justify-between">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink/70">© 2026 Institut Seni dan Budaya Nusantara (INSBUD). Hak cipta dilindungi.</p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink/70">Portal Resmi Kampus Seni &amp; Budaya</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

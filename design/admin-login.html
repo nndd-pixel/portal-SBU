@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Institut Seni dan Budaya Nusantara (INSBUD)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-text font-body antialiased min-h-screen flex flex-col">
+
+  <main class="min-h-screen flex flex-col items-center justify-center px-gutter-lg py-section-sm">
+    <div class="w-full max-w-[440px] flex flex-col gap-gutter-lg">
+      <!-- Identitas Portal -->
+      <div class="flex flex-col items-center text-center gap-gutter-md">
+        <a href="./beranda.html" class="flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+          <div class="w-12 h-12 rounded-sm bg-ink text-on-ink flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+            </svg>
+          </div>
+          <div class="flex flex-col text-left leading-tight">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink tracking-tight">INSBUD</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Institut Seni dan Budaya Nusantara</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Kartu Login Tengah -->
+      <section aria-labelledby="login-heading" class="bg-surface border border-border rounded p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="login-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-ink text-balance">Masuk Panel Admin</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted text-pretty">
+            Gunakan akun pengelola resmi INSBUD untuk mengakses sistem kurasi dan publikasi portal.
+          </p>
+        </div>
+
+        <!-- Contoh Pesan Error -->
+        <div id="login-error" role="alert" class="border border-danger bg-bg rounded-sm p-gutter-md flex items-start gap-gutter-md">
+          <svg class="w-5 h-5 text-danger shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+          </svg>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-danger">Gagal Masuk</span>
+            <p id="login-error-text" data-design-text-token="body-sm" class="font-body text-body-sm text-ink">
+              Email atau kata sandi tidak sesuai. Periksa kembali kredensial akun Anda.
+            </p>
+          </div>
+        </div>
+
+        <form id="admin-login-form" novalidate class="flex flex-col gap-gutter-base">
+          <!-- Kolom Email -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-email" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">
+              Email Institusi
+            </label>
+            <input
+              id="admin-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              value="kurator@insbud.ac.id"
+              placeholder="nama@insbud.ac.id"
+              required
+              class="w-full h-11 px-gutter-md rounded-sm bg-surface border border-border text-body-md text-ink placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent"
+            />
+          </div>
+
+          <!-- Kolom Password -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-password" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">
+              Kata Sandi
+            </label>
+            <div class="relative">
+              <input
+                id="admin-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                value="salah1234"
+                placeholder="Masukkan kata sandi"
+                required
+                class="w-full h-11 pl-gutter-md pr-11 rounded-sm bg-surface border border-danger text-body-md text-ink placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent"
+              />
+              <button
+                id="toggle-password"
+                type="button"
+                aria-label="Tampilkan kata sandi"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-ink transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1"
+              >
+                <svg id="eye-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                </svg>
+                <svg id="eye-closed" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tombol Masuk (Tanpa Tombol Daftar) -->
+          <button
+            type="submit"
+            data-component-id="btn-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="w-full mt-gutter-sm py-gutter-md px-gutter-lg rounded bg-accent hover:bg-accent-700 text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          >
+            <span data-design-text-token="label-lg">Masuk</span>
+          </button>
+        </form>
+
+        <div class="pt-gutter-base border-t border-border flex items-center justify-between gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">
+            Bantuan akses: puskom@insbud.ac.id
+          </span>
+          <a href="./beranda.html" data-design-text-token="label-sm" class="font-label text-label-sm text-accent-700 hover:text-accent transition-colors duration-state-change ease-state-change">
+            Kembali ke Beranda
+          </a>
+        </div>
+      </section>
+
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted text-center">
+        © 2026 Institut Seni dan Budaya Nusantara (INSBUD). Akses terbatas untuk pengelola resmi.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('admin-login-form');
+      const emailInput = document.getElementById('admin-email');
+      const passwordInput = document.getElementById('admin-password');
+      const errorBox = document.getElementById('login-error');
+      const errorText = document.getElementById('login-error-text');
+      const toggleBtn = document.getElementById('toggle-password');
+      const eyeOpen = document.getElementById('eye-open');
+      const eyeClosed = document.getElementById('eye-closed');
+
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        eyeOpen.classList.toggle('hidden', isPassword);
+        eyeClosed.classList.toggle('hidden', !isPassword);
+        toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!email || !email.includes('@')) {
+          errorBox.hidden = false;
+          errorText.textContent = 'Masukkan alamat email institusi INSBUD yang valid.';
+          emailInput.focus();
+          return;
+        }
+        if (password.length < 6) {
+          errorBox.hidden = false;
+          errorText.textContent = 'Kata sandi minimal terdiri dari 6 karakter.';
+          passwordInput.focus();
+          return;
+        }
+        errorBox.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>
